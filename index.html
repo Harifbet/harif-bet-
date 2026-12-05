@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarifBet — Harif Bingo &amp; Live Online Games in Ethiopia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .aviator-iframe-wrap {
+      width: 100%;
+      height: 75vh;
+      min-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0e14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .aviator-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #0b0e14;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="brand" id="btn-home">
+      <img src="logo.jpg" alt="HarifBet" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="brand-fallback">HB</div>
+      <span class="brand-name">HarifBet</span>
+    </div>
+    <button type="button" class="wallet-pill" id="btn-header-wallet">
+      ETB <strong id="header-balance">0.00</strong>
+    </button>
+  </header>
+
+  <main class="main-container">
+    <section class="hero-banner">
+      <img src="banner1.jpg" alt="Banner" class="banner-bg" onerror="this.style.display='none'" />
+      <div class="banner-left">
+        <span class="banner-tag">HARIFBET ORIGINALS</span>
+        <h2 class="banner-title">ONE WALLET.<br />EVERY GAME.</h2>
+        <p class="banner-sub">Harif Bingo · FastCard · Fast Keno · Aviator</p>
+      </div>
+      <div class="banner-balls">
+        <div class="ball b-26">26</div>
+        <div class="ball b-7">7</div>
+        <div class="ball b-75">75</div>
+      </div>
+    </section>
+
+    <section class="intro-section">
+      <h1>HarifBet — Harif Bingo &amp; Live Online Games in Ethiopia</h1>
+      <p>Play live multiplayer Harif Bingo online, choose an Ethiopian Bingo room and use one shared ETB wallet across HarifBet games without downloading another app. 18+ · Play responsibly.</p>
+    </section>
+
+    <nav class="category-bar">
+      <button type="button" class="cat-btn active" data-filter="all">Games</button>
+      <button type="button" class="cat-btn" data-filter="bingo">Bingo</button>
+      <button type="button" class="cat-btn" data-filter="cards">Cards</button>
+      <button type="button" class="cat-btn" data-filter="keno">Keno</button>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" id="game-search" placeholder="Search games..." />
+    </div>
+
+    <section>
+      <div class="section-header">
+        <h2>Trending games</h2>
+        <span class="badge-count" id="games-count">04 GAMES</span>
+      </div>
+
+      <div class="games-grid">
+        <div class="game-item" data-game="bingo" data-stake="10" data-category="bingo" data-name="harif bingo">
+          <div class="game-thumb thumb-bingo">
+            <div class="thumb-bingo-lbl">BINGO</div>
+            <div class="thumb-balls"><span>7</span><span>18</span><span>34</span><span>49</span><span>75</span></div>
+          </div>
+          <p class="game-title">Harif Bingo</p>
+        </div>
+
+        <div class="game-item" data-game="cards" data-category="cards" data-name="fastcard fast card">
+          <div class="game-thumb thumb-card">
+            <div class="thumb-card-lbl">FAST<br />CARD</div>
+          </div>
+          <p class="game-title">FastCard</p>
+        </div>
+
+        <div class="game-item" data-game="keno" data-category="keno" data-name="fast keno">
+          <div class="game-thumb thumb-keno">
+            <div class="thumb-keno-lbl">FAST KENO</div>
+          </div>
+          <p class="game-title">Fast Keno</p>
+        </div>
+
+        <div class="game-item" data-game="aviator" data-category="crash" data-name="aviator">
+          <div class="game-thumb thumb-aviator">
+            <div class="thumb-aviator-lbl">Aviator</div>
+          </div>
+          <p class="game-title">Aviator</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <div>
+          <h2>Live Bingo rooms</h2>
+          <p class="sub-info">8 players · 03 live rooms</p>
+        </div>
+        <span class="updated-time" id="updated-clock">UPDATED 21:54</span>
+      </div>
+
+      <div class="rooms-scroll">
+        <div class="room-card" data-game="bingo" data-stake="10">
+          <div class="room-top">
+            <div class="room-price">10.00<span>ETB</span></div>
+            <span class="room-status">STARTING</span>
+          </div>
+          <div class="room-bottom">
+            <div>7 players<br />5 cards</div>
+            <span class="room-join">Join →</span>
+          </div>
+        </div>
+
+        <div class="room-card" data-game="bingo" data-stake="15">
+          <div class="room-top">
+            <div class="room-price">15.00<span>ETB</span></div>
+            <span class="room-status">OPEN</span>
+          </div>
+          <div class="room-bottom">
+            <div>4 players<br />3 cards</div>
+            <span class="room-join">Join →</span>
+          </div>
+        </div>
+
+        <div class="room-card" data-game="bingo" data-stake="20">
+          <div class="room-top">
+            <div class="room-price">20.00<span>ETB</span></div>
+            <span class="room-status">OPEN</span>
+          </div>
+          <div class="room-bottom">
+            <div>6 players<br />4 cards</div>
+            <span class="room-join">Join →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="trust-box">
+        <div>✓ Secure player account</div>
+        <div>One shared ETB balance</div>
+        <div>18+ · Play responsibly</div>
+      </div>
+      <div class="footer-brand">
+        <strong>HarifBet · Harif Bingo</strong>
+        <p>Live online Bingo and games in Ethiopia. 18+.</p>
+        <p>Need help? Contact HarifBet 24/7 customer support.</p>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" id="nav-games">Games</button>
+    <button type="button" class="nav-item" id="nav-wallet">Wallet</button>
+    <button type="button" class="nav-item" id="nav-account">Account</button>
+  </nav>
+
+  <!-- WALLET MODAL -->
+  <div class="modal-backdrop" id="wallet-modal">
+    <div class="bottom-sheet">
+      <div class="sheet-header">
+        <h3>My wallet</h3>
+        <button type="button" class="close-btn" id="close-wallet">✕</button>
+      </div>
+
+      <div id="wallet-balance-area">
+        <span class="muted-label">Available balance</span>
+        <div class="big-balance"><span id="wallet-balance-val">0.00</span> ETB</div>
+        <button type="button" class="refresh-btn" id="btn-refresh">↻ Refresh</button>
+      </div>
+
+      <div class="segmented-tabs">
+        <button type="button" class="seg-btn active" id="wtab-deposit">Deposit</button>
+        <button type="button" class="seg-btn" id="wtab-withdraw">Withdraw</button>
+        <button type="button" class="seg-btn" id="wtab-history">History</button>
+      </div>
+
+      <div id="wallet-deposit-view">
+        <div id="deposit-methods-list">
+          <p class="helper-text">Minimum deposit: <strong>500.00 ETB</strong>. Choose your payment method.</p>
+          <div class="method-card" id="method-telebirr">
+            <div><h4>Telebirr</h4><p>Deposit from your Telebirr account</p></div>
+            <span>→</span>
+          </div>
+          <div class="method-card" id="method-mpesa">
+            <div><h4>M-Pesa</h4><p>Deposit from your M-Pesa account</p></div>
+            <span>→</span>
+          </div>
+        </div>
+
+        <div id="deposit-method-form" style="display:none;">
+          <button type="button" class="back-link" id="btn-back-methods">← All payment methods</button>
+          <div class="agent-box">
+            <p class="agent-instruction" id="deposit-instruction">Send your deposit to the official Telebirr account, then submit the transaction reference below.</p>
+            <div class="agent-details">
+              <div>
+                <div class="agent-name">Mohamed Abdulkarim</div>
+                <div class="agent-phone">0997791266</div>
+                </div>
+              <button type="button" class="copy-btn" id="btn-copy-agent">Copy</button>
+            </div>
+          </div>
+          <form id="deposit-form">
+            <label class="field-label">Amount (ETB)</label>
+            <input type="number" id="dep-amount" class="dark-input" placeholder="Minimum 500.00" min="500" step="any" required />
+            <label class="field-label">Receipt screenshot (optional)</label>
+            <div class="file-input-wrap"><input type="file" id="dep-file" accept="image/*" /></div>
+            <span class="tiny-hint">QR code and receipt text are checked automatically.</span>
+            <label class="field-label">Transaction ID, receipt link, or full SMS</label>
+            <input type="text" id="dep-ref" class="dark-input" placeholder="Paste the reference or complete receipt message" required />
+            <button type="submit" class="primary-purple-btn">Submit for verification</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="wallet-withdraw-view" style="display:none;">
+        <p class="helper-text">Minimum withdrawal: <strong>500.00 ETB</strong>. Requests use your existing HarifBet withdrawal queue.</p>
+        <form id="withdraw-form">
+          <label class="field-label">Amount (ETB)</label>
+          <input type="number" id="with-amount" class="dark-input" placeholder="Minimum 500.00" min="500" step="any" required />
+          <label class="field-label">Payment method</label>
+          <select id="with-method" class="dark-input">
+            <option value="Telebirr">Telebirr</option>
+            <option value="M-Pesa">M-Pesa</option>
+          </select>
+          <label class="field-label">Account / phone number</label>
+          <input type="tel" id="with-phone" class="dark-input" placeholder="09..." required />
+          <label class="field-label">Account holder name</label>
+          <input type="text" id="with-name" class="dark-input" placeholder="Full name" required />
+          <button type="submit" class="primary-purple-btn">Request withdrawal</button>
+        </form>
+      </div>
+
+      <div id="wallet-history-view" style="display:none;">
+        <div class="empty-history">No wallet transaction yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal-backdrop" id="account-modal">
+    <div class="bottom-sheet">
+      <div id="auth-view">
+        <div class="sheet-header">
+          <h3>Welcome to HarifBet</h3>
+          <button type="button" class="close-btn" id="close-account">✕</button>
+        </div>
+        <div class="segmented-tabs">
+          <button type="button" class="seg-btn active" id="auth-tab-login">Log in</button>
+          <button type="button" class="seg-btn" id="auth-tab-register">Create account</button>
+        </div>
+
+        <form id="login-form">
+          <label class="field-label">Phone number</label>
+          <input type="tel" id="login-phone" class="dark-input" placeholder="+2519..., 25109..., 09... or 9..." required />
+          <label class="field-label">Password</label>
+          <input type="password" id="login-pass" class="dark-input" placeholder="Your password" required />
+          <button type="submit" class="primary-purple-btn">Log in and play</button>
+          <div class="auth-links">
+            <p class="red-note">Log in to view your account.</p>
+            <p class="muted-note">Already registered? Use your phone and password above.</p>
+          </div>
+        </form>
+
+        <form id="register-form" style="display:none;">
+          <label class="field-label">Your name</label>
+          <input type="text" id="reg-name" class="dark-input" placeholder="Name shown in games" required />
+          <label class="field-label">Phone number</label>
+          <input type="tel" id="reg-phone" class="dark-input" placeholder="+2519..., 25109..., 09... or 9..." required />
+          <label class="field-label">Password</label>
+          <input type="password" id="reg-pass" class="dark-input" placeholder="Your password" required />
+          <label class="field-label">Referral code (optional)</label>
+          <input type="text" id="reg-ref" class="dark-input" placeholder="Referral code" />
+          <button type="submit" class="primary-purple-btn">Create my account</button>
+          <div class="auth-links">
+            <p class="muted-note">Already registered? Switch to Log in above.</p>
+          </div>
+        </form>
+      </div>
+
+      <div id="profile-view" style="display:none;">
+        <div class="sheet-header">
+          <h3>My account</h3>
+          <button type="button" class="close-btn" id="close-profile">✕</button>
+        </div>
+        <div class="player-card">
+          <span class="player-role">PLAYER</span>
+          <div class="player-name" id="profile-name">Player</div>
+          <div class="player-phone" id="profile-phone">251900000000</div>
+        </div>
+        <button type="button" class="outline-wallet-btn" id="btn-profile-wallet">Open my wallet</button>
+        <button type="button" class="logout-text-btn" id="btn-logout">Log out on this device</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME ARENA MODAL -->
+  <div class="modal-backdrop" id="game-modal">
+    <div class="bottom-sheet">
+      <div class="sheet-header">
+        <h3 id="arena-game-title">Game</h3>
+        <div>
+          <span style="font-size:13px; margin-right:8px;">ETB <strong id="arena-balance">0.00</strong></span>
+          <button type="button" class="close-btn" id="close-game">✕</button>
+        </div>
+      </div>
+
+      <!-- AVIATOR FOLDER EMBED (./aviator/index.html) -->
+      <div id="play-aviator" class="game-stage" style="display:none;">
+        <div class="aviator-iframe-wrap">
+          <iframe
+            id="aviator-folder-frame"
+            class="aviator-iframe"
+            data-src="./aviator/index.html"
+            src="about:blank"
+            title="Aviator"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- BINGO FOLDER EMBED (./bingo/index.html) -->
+      <div id="play-bingo" class="game-stage" style="display:none;">
+        <div class="aviator-iframe-wrap">
+          <iframe
+            id="bingo-folder-frame"
+            class="aviator-iframe"
+            data-src="./bingo/index.html"
+            src="about:blank"
+            title="Harif Bingo"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- KENO FOLDER EMBED (./keno/index.html) -->
+      <div id="play-keno" class="game-stage" style="display:none;">
+        <div class="aviator-iframe-wrap">
+          <iframe
+            id="keno-folder-frame"
+            class="aviator-iframe"
+            data-src="./keno/index.html"
+            src="about:blank"
+            title="Fast Keno"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- CARDS FOLDER EMBED (./cards/index.html) -->
+      <div id="play-cards" class="game-stage" style="display:none;">
+        <div class="aviator-iframe-wrap">
+          <iframe
+            id="cards-folder-frame"
+            class="aviator-iframe"
+            data-src="./cards/index.html"
+            src="about:blank"
+            title="FastCard"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const aviatorStage = document.getElementById("play-aviator");
+      const aviatorFrame = document.getElementById("aviator-folder-frame");
+      const bingoStage = document.getElementById("play-bingo");
+      const bingoFrame = document.getElementById("bingo-folder-frame");
+      const kenoStage = document.getElementById("play-keno");
+      const kenoFrame = document.getElementById("keno-folder-frame");
+      const cardsStage = document.getElementById("play-cards");
+      const cardsFrame = document.getElementById("cards-folder-frame");
+      const gameModal = document.getElementById("game-modal");
+      const closeGameBtn = document.getElementById("close-game");
+      function loadAviatorFolder() {
+        if (!aviatorFrame) return;
+        const targetSrc = aviatorFrame.getAttribute("data-src") || "./aviator/index.html";
+        if (aviatorFrame.getAttribute("src") !== targetSrc) {
+          aviatorFrame.setAttribute("src", targetSrc);
+        }
+      }
+
+      function unloadAviatorFolder() {
+        if (!aviatorFrame) return;
+        aviatorFrame.setAttribute("src", "about:blank");
+      }
+
+      function loadBingoFolder() {
+        if (!bingoFrame) return;
+        const targetSrc = bingoFrame.getAttribute("data-src") || "./bingo/index.html";
+        if (bingoFrame.getAttribute("src") !== targetSrc) {
+          bingoFrame.setAttribute("src", targetSrc);
+        }
+      }
+
+      function unloadBingoFolder() {
+        if (!bingoFrame) return;
+        bingoFrame.setAttribute("src", "about:blank");
+      }
+
+      function loadKenoFolder() {
+        if (!kenoFrame) return;
+        const targetSrc = kenoFrame.getAttribute("data-src") || "./keno/index.html";
+        if (kenoFrame.getAttribute("src") !== targetSrc) {
+          kenoFrame.setAttribute("src", targetSrc);
+        }
+      }
+
+      function unloadKenoFolder() {
+        if (!kenoFrame) return;
+        kenoFrame.setAttribute("src", "about:blank");
+      }
+
+      function loadCardsFolder() {
+        if (!cardsFrame) return;
+        const targetSrc = cardsFrame.getAttribute("data-src") || "./cards/index.html";
+        if (cardsFrame.getAttribute("src") !== targetSrc) {
+          cardsFrame.setAttribute("src", targetSrc);
+        }
+      }
+
+      function unloadCardsFolder() {
+        if (!cardsFrame) return;
+        cardsFrame.setAttribute("src", "about:blank");
+      }
+
+      document.querySelectorAll('[data-game="aviator"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          setTimeout(loadAviatorFolder, 20);
+        });
+      });
+
+      document.querySelectorAll('[data-game="bingo"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          setTimeout(loadBingoFolder, 20);
+        });
+      });
+
+      document.querySelectorAll('[data-game="keno"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          setTimeout(loadKenoFolder, 20);
+        });
+      });
+
+      document.querySelectorAll('[data-game="cards"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          setTimeout(loadCardsFolder, 20);
+        });
+      });
+
+      if (typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(() => {
+          const modalOpen = !!(gameModal && gameModal.classList.contains("active"));
+          if (aviatorStage && aviatorStage.style.display !== "none" && modalOpen) {
+            loadAviatorFolder();
+          }
+          if (bingoStage && bingoStage.style.display !== "none" && modalOpen) {
+            loadBingoFolder();
+          }
+          if (kenoStage && kenoStage.style.display !== "none" && modalOpen) {
+            loadKenoFolder();
+          }
+          if (cardsStage && cardsStage.style.display !== "none" && modalOpen) {
+            loadCardsFolder();
+          }
+        });
+        if (aviatorStage) {
+          observer.observe(aviatorStage, { attributes: true, attributeFilter: ["style"] });
+        }
+        if (bingoStage) {
+          observer.observe(bingoStage, { attributes: true, attributeFilter: ["style"] });
+        }
+        if (kenoStage) {
+          observer.observe(kenoStage, { attributes: true, attributeFilter: ["style"] });
+        }
+        if (cardsStage) {
+          observer.observe(cardsStage, { attributes: true, attributeFilter: ["style"] });
+        }
+        if (gameModal) {
+          observer.observe(gameModal, { attributes: true, attributeFilter: ["class", "style"] });
+        }
+      }
+
+      if (closeGameBtn) {
+        closeGameBtn.addEventListener("click", () => {
+          unloadAviatorFolder();
+          unloadBingoFolder();
+          unloadKenoFolder();
+          unloadCardsFolder();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

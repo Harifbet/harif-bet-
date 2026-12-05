@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo — 1–600</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #070b12;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .bingo-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #172030 0%, #0b1019 55%, #070a10 100%);
+      border-left: 1px solid #1e293b;
+      border-right: 1px solid #1e293b;
+      padding: 12px 12px 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    /* Top Wallet & Brand Row */
+    .top-wallet-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #243247;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .bal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bal-pill {
+      background: #141d2b;
+      border: 1px solid #2a3a52;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bal-pill strong {
+      color: #facc15;
+      font-size: 0.78rem;
+    }
+
+    .brand-mark {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #facc15;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.25);
+    }
+
+    .lang-pill {
+      background: #141d2b;
+      border: 1px solid #2a3a52;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Notice Card */
+    .notice-card {
+      background: rgba(18, 26, 38, 0.9);
+      border: 1px solid #243347;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notice-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .notice-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .notice-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* Gold Jackpot & Timer Card */
+    .jackpot-banner {
+      background: linear-gradient(135deg, #272112 0%, #171611 55%, #121822 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .derash-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #facc15;
+    }
+
+    .derash-amount {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #facc15;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .gold-balls-cluster {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      max-width: 136px;
+    }
+
+    .gold-ball {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #fde047, #ca8a04 70%, #713f12 100%);
+      border: 1px solid #fef08a;
+      color: #1c1917;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 3px 8px rgba(250, 204, 21, 0.25);
+    }
+
+    .timer-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .timer-caption {
+      font-size: 0.68rem;
+      color: #cbd5e1;
+    }
+
+    .timer-clock {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* Card Selection Section (1 - 600) */
+    .picker-panel {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #243347;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .picker-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .picker-count {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .range-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .range-btn {
+      background: #121b29;
+      border: 1px solid #25344a;
+      border-radius: 7px;
+      color: #94a3b8;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+
+    .range-btn.active {
+      background: #2b2410;
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    .cards-600-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cartela-btn {
+      height: 30px;
+      background: #172131;
+      border: 1px solid #26364e;
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cartela-btn:hover {
+      border-color: #facc15;
+    }
+
+    .cartela-btn.taken {
+      background: #101622;
+      border-color: #1c2636;
+      color: #475569;
+      font-size: 0.56rem;
+    }
+
+    .cartela-btn.selected {
+      background: #ca8a04;
+      border-color: #fde047;
+      color: #090d16;
+      font-weight: 900;
+    }
+
+    /* 75-Ball Draw & 5x5 Card Stage */
+    .draw-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #243347;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .draw-panel.active {
+      display: flex;
+    }
+
+    .draw-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: #0d1420;
+      border: 1px solid #1e2d42;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .live-badge {
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    .caller-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .big-call-ball {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #ffffff, #cbd5e1 65%, #64748b 100%);
+      border: 3px solid #facc15;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .big-call-letter {
+      font-size: 0.68rem;
+      color: #b45309;
+      line-height: 1;
+    }
+
+    .big-call-num {
+      font-size: 1.35rem;
+      line-height: 1.05;
+    }
+
+    .recent-balls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      flex: 1;
+      max-height: 68px;
+      overflow-y: auto;
+    }
+
+    .mini-called {
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: #1b283b;
+      border: 1px solid #334663;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .bingo-5x5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .b-head {
+      text-align: center;
+      padding: 5px 0;
+      background: #1e293b;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #facc15;
+    }
+
+    .b-cell {
+        aspect-ratio: 1 / 0.85;
+      background: #141e2e;
+      border: 1px solid #263750;
+      border-radius: 7px;
+      color: #f1f5f9;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .b-cell.free {
+      background: #252214;
+      border-color: #ca8a04;
+      color: #facc15;
+      font-size: 0.68rem;
+    }
+
+    .b-cell.marked {
+      background: #15803d;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    .bingo-action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .bingo-side-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .bingo-side-btn.ready {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      border-color: #fef08a;
+      color: #090d16;
+    }
+
+    /* Winners Modal Banner (matches photo 3) */
+    .winners-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 14, 0.86);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .winners-overlay.active {
+      display: flex;
+    }
+
+    .winners-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(180deg, #162236 0%, #0d1522 100%);
+      border: 1px solid #334866;
+      border-radius: 16px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .winners-pill {
+      display: inline-block;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #eab308, #facc15);
+      color: #111827;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+
+    .winners-headline {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #facc15;
+    }
+
+    .winners-stats-box {
+      background: #0b121d;
+      border: 1px solid #23344d;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .w-stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .w-stat-row strong {
+      color: #facc15;
+    }
+
+    .winner-item {
+      background: #131e30;
+      border: 1px solid #263954;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .w-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #eab308;
+      color: #0f172a;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .w-info {
+      text-align: left;
+      flex: 1;
+    }
+
+    .w-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .w-ticket {
+      font-size: 0.72rem;
+      color: #facc15;
+    }
+
+    .w-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .next-round-btn {
+      background: #eab308;
+      color: #090d16;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    /* Bottom Fixed Bar */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(10, 15, 24, 0.96);
+      border-top: 1px solid #1e293b;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .dock-tabs {
+      display: flex;
+      gap: 14px;
+    }
+
+    .dock-tab {
+        background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .dock-tab.active {
+      color: #facc15;
+    }
+
+    .dock-stake-box {
+      text-align: right;
+    }
+
+    .dock-stake-box span {
+      display: block;
+      font-size: 0.65rem;
+      color: #94a3b8;
+    }
+
+    .dock-stake-box strong {
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+
+    .status-note {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="bingo-shell">
+    <!-- Top Wallet & Brand -->
+    <div class="top-wallet-row">
+      <div class="bal-stack">
+        <div class="bal-pill">መጫወቻ ዋላት <strong id="playWallet">0.00 ETB</strong></div>
+        <div class="bal-pill">ዋና ዋላት <strong id="mainWallet">0.00 ETB</strong></div>
+      </div>
+      <div class="brand-mark">BINGO</div>
+      <div class="lang-pill">አማ | EN</div>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-card">
+      <div class="notice-icon">📢</div>
+      <div>
+        <div class="notice-title">ተጫማሪ ቦነስ</div>
+        <div class="notice-sub">በቅርቡ ይጠብቁ! · ካርቴላ 1–600</div>
+      </div>
+    </div>
+
+    <!-- Jackpot & 60s Countdown -->
+    <section class="jackpot-banner">
+      <div>
+        <div class="derash-label">ደራሽ</div>
+        <div class="derash-amount" id="derashAmount">1600 ETB</div>
+      </div>
+
+      <div class="gold-balls-cluster">
+        <div class="gold-ball"><span>B</span><span>1</span></div>
+        <div class="gold-ball"><span>N</span><span>40</span></div>
+        <div class="gold-ball"><span>G</span><span>49</span></div>
+        <div class="gold-ball"><span>I</span><span>25</span></div>
+        <div class="gold-ball"><span>N</span><span>44</span></div>
+        <div class="gold-ball"><span>G</span><span>48</span></div>
+        <div class="gold-ball"><span>N</span><span>33</span></div>
+        <div class="gold-ball"><span>O</span><span>68</span></div>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-caption">ጨዋታው ሊጀምር ነው</div>
+        <div class="timer-clock" id="countdownClock">00:60</div>
+      </div>
+    </section>
+
+    <!-- 1 to 600 Card Picker -->
+    <section class="picker-panel" id="pickerPanel">
+      <div class="picker-header">
+        <div class="picker-title">ካርቴላ ይምረጡ (10 ብር)</div>
+        <div class="picker-count"><span id="pickedCardsCount">0</span> / 4</div>
+      </div>
+
+      <div class="range-tabs">
+        <button type="button" class="range-btn active" onclick="setRange(1, 100, this)">1-100</button>
+        <button type="button" class="range-btn" onclick="setRange(101, 200, this)">101-200</button>
+        <button type="button" class="range-btn" onclick="setRange(201, 300, this)">201-300</button>
+        <button type="button" class="range-btn" onclick="setRange(301, 400, this)">301-400</button>
+        <button type="button" class="range-btn" onclick="setRange(401, 500, this)">401-500</button>
+        <button type="button" class="range-btn" onclick="setRange(501, 600, this)">501-600</button>
+      </div>
+
+      <div class="cards-600-grid" id="cards600Grid"></div>
+      <div class="status-note" id="pickerStatus">60 ሰከንድ ሲያልቅ 75 ኳሶች ይወጣሉ። ባላንስ 0.00 ETB ስለሆነ መመደብ አይቻልም።</div>
+    </section>
+
+    <!-- 75-Ball Draw Stage -->
+    <section class="draw-panel" id="drawPanel">
+      <div class="draw-meta-bar">
+        <span>ROUND <strong id="roundCode">#1001</strong></span>
+        <span class="live-badge">● LIVE · <span id="drawProgress">0 / 75</span></span>
+      </div>
+
+      <div class="caller-row">
+        <div class="big-call-ball">
+          <span class="big-call-letter" id="callLetter">B</span>
+          <span class="big-call-num" id="callNumber">--</span>
+        </div>
+        <div class="recent-balls" id="recentBalls"></div>
+      </div>
+
+      <div class="bingo-5x5">
+        <div class="b-head">B</div>
+        <div class="b-head">I</div>
+        <div class="b-head">N</div>
+        <div class="b-head">G</div>
+        <div class="b-head">O</div>
+      </div>
+      <div class="bingo-5x5" id="player5x5Grid"></div>
+
+      <div class="bingo-action-row">
+        <button type="button" class="bingo-side-btn" id="bingoClaimBtn" onclick="claimBingo()">BINGO!</button>
+      </div>
+      <div class="status-note" id="drawStatus">75 ኳሶች እየተወጡ ነው...</div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-dock">
+      <div class="dock-tabs">
+        <button type="button" class="dock-tab active" onclick="switchDock(this, 'መነሻ')">🏠<span>መነሻ</span></button>
+        <button type="button" class="dock-tab" onclick="switchDock(this, 'ደረጃ')">📈<span>ደረጃ</span></button>
+        <button type="button" class="dock-tab" onclick="switchDock(this, 'ፕሮፋይል')">👤<span>ፕሮፋይል</span></button>
+        <button type="button" class="dock-tab" onclick="switchDock(this, 'ታሪክ')">🧾<span>ታሪክ</span></button>
+      </div>
+      <div class="dock-stake-box">
+        <span>አጠቃላይ የመደቡት</span>
+        <strong id="totalStakedDisplay">0 ETB</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winners Result Overlay -->
+  <div class="winners-overlay" id="winnersOverlay">
+    <div class="winners-card">
+      <div class="winners-pill">75 BALLS DRAWN</div>
+      <div class="winners-headline">የደራሽ ሽልማት ተከፋዮች!</div>
+      <div class="winners-stats-box">
+        <div class="w-stat-row"><span>ጠቅላላ አሸናፊዎች</span><strong id="winnersCountText">3</strong></div>
+        <div class="w-stat-row"><span>ለአንድ ሰው ደራሽ</span><strong id="prizePerWinnerText">533 ETB</strong></div>
+      </div>
+      <div id="winnersList"></div>
+      <button type="button" class="next-round-btn" onclick="startNextCountdown()">ቀጣይ 60s ቆጠራ ጀምር</button>
+    </div>
+  </div>
+
+  <script>
+    var BALANCE = 0.0;
+    var CARD_PRICE = 10;
+    var MAX_USER_CARDS = 4;
+    var rangeStart = 1;
+    var rangeEnd = 100;
+
+    var selectedCards = [];
+    var takenCards = [];
+    var countdownSec = 60;
+    var countdownTimer = null;
+    var drawTimer = null;
+    var isDrawingPhase = false;
+
+    var calledSequence = [];
+    var boardNumbers = [];
+    var boardMarked = [];
+
+    function initTakenPool() {
+      takenCards = [];
+      for (var k = 1; k <= 600; k++) {
+        if (k % 3 === 0 || k % 17 === 0) {
+          takenCards.push(k);
+        }
+      }
+    }
+
+    function formatClock(sec) {
+      var s = sec < 10 ? "0" + sec : String(sec);
+      return "00:" + s;
+    }
+
+    function syncWallets() {
+      var pEl = document.getElementById("playWallet");
+      var mEl = document.getElementById("mainWallet");
+      var cEl = document.getElementById("pickedCardsCount");
+      var sEl = document.getElementById("totalStakedDisplay");
+
+      if (pEl) pEl.textContent = BALANCE.toFixed(2) + " ETB";
+      if (mEl) mEl.textContent = BALANCE.toFixed(2) + " ETB";
+      if (cEl) cEl.textContent = String(selectedCards.length);
+      if (sEl) sEl.textContent = (selectedCards.length * CARD_PRICE) + " ETB";
+    }
+
+    function setRange(start, end, btnEl) {
+      rangeStart = start;
+      rangeEnd = end;
+      var tabs = document.querySelectorAll(".range-btn");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+      if (btnEl) btnEl.classList.add("active");
+      render600Grid();
+    }
+
+    function render600Grid() {
+      var grid = document.getElementById("cards600Grid");
+      if (!grid) return;
+      var html = "";
+
+      for (var n = rangeStart; n <= rangeEnd; n++) {
+        var isTaken = takenCards.indexOf(n) !== -1;
+        var isSel = selectedCards.indexOf(n) !== -1;
+        var cls = "cartela-btn" + (isTaken ? " taken" : "") + (isSel ? " selected" : "");
+        var label = isTaken ? "✕" : String(n);
+        html += '<button type="button" class="' + cls + '" onclick="onPickCartela(' + n + ')">' + label + "</button>";
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function onPickCartela(num) {
+      if (isDrawingPhase) return;
+
+      if (takenCards.indexOf(num) !== -1) {
+        document.getElementById("pickerStatus").textContent = "ካርቴላ #" + num + " በሌላ ተጫዋች ተይዟል።";
+        return;
+      }
+
+      if (BALANCE < CARD_PRICE) {
+        document.getElementById("pickerStatus").textContent = "ባላንስ 0.00 ETB ስለሆነ መመደብ አይቻልም። 60 ሰከንድ ሲያልቅ 75 ኳሶች ይወጣሉ።";
+        return;
+      }
+
+      var idx = selectedCards.indexOf(num);
+      if (idx !== -1) {
+        selectedCards.splice(idx, 1);
+      } else {
+        if (selectedCards.length >= MAX_USER_CARDS) {
+          document.getElementById("pickerStatus").textContent = "ከፍተኛው 4 ካርቴላ ብቻ መምረጥ ይቻላል።";
+          return;
+        }
+        selectedCards.push(num);
+      }
+
+      syncWallets();
+      render600Grid();
+    }
+
+    function build5x5Board() {
+      var ranges = [
+        [1, 15],
+        [16, 30],
+        [31, 45],
+        [46, 60],
+        [61, 75]
+      ];
+      boardNumbers = [];
+      boardMarked = [];
+
+      for (var r = 0; r < 5; r++) {
+        boardNumbers.push([0, 0, 0, 0, 0]);
+        boardMarked.push([false, false, false, false, false]);
+      }
+
+      for (var c = 0; c < 5; c++) {
+        var pool = [];
+        for (var n = ranges[c][0]; n <= ranges[c][1]; n++) pool.push(n);
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        for (var row = 0; row < 5; row++) {
+          if (row === 2 && c === 2) {
+            boardNumbers[row][c] = "FREE";
+            boardMarked[row][c] = true;
+          } else {
+            boardNumbers[row][c] = pool[row];
+            boardMarked[row][c] = false;
+          }
+        }
+      }
+
+      render5x5Board();
+    }
+
+    function render5x5Board() {
+      var grid = document.getElementById("player5x5Grid");
+      if (!grid) return;
+      var html = "";
+
+      for (var r = 0; r < 5; r++) {
+        for (var c = 0; c < 5; c++) {
+          var val = boardNumbers[r][c];
+          var isFree = val === "FREE";
+          var isMarked = boardMarked[r][c];
+          var cls = "b-cell" + (isFree ? " free" : "") + (isMarked ? " marked" : "");
+          html += '<button type="button" class="' + cls + '" onclick="toggle5x5Cell(' + r + "," + c + ')">' + val + "</button>";
+        }
+      }
+      grid.innerHTML = html;
+      updateBingoButtonState();
+    }
+
+    function toggle5x5Cell(r, c) {
+      if (r === 2 && c === 2) return;
+      var num = boardNumbers[r][c];
+      if (!boardMarked[r][c] && calledSequence.indexOf(num) === -1) {
+        document.getElementById("drawStatus").textContent = "ቁጥር " + num + " ገና አልወጣም።";
+        return;
+      }
+      boardMarked[r][c] = !boardMarked[r][c];
+      render5x5Board();
+    }
+
+    function hasWinningLine() {
+      for (var i = 0; i < 5; i++) {
+        if (boardMarked[i][0] && boardMarked[i][1] && boardMarked[i][2] && boardMarked[i][3] && boardMarked[i][4]) return true;
+        if (boardMarked[0][i] && boardMarked[1][i] && boardMarked[2][i] && boardMarked[3][i] && boardMarked[4][i]) return true;
+      }
+      if (boardMarked[0][0] && boardMarked[1][1] && boardMarked[2][2] && boardMarked[3][3] && boardMarked[4][4]) return true;
+      if (boardMarked[0][4] && boardMarked[1][3] && boardMarked[2][2] && boardMarked[3][1] && boardMarked[4][0]) return true;
+      return false;
+    }
+
+    function updateBingoButtonState() {
+      var btn = document.getElementById("bingoClaimBtn");
+      if (!btn) return;
+      if (hasWinningLine()) {
+        btn.classList.add("ready");
+      } else {
+        btn.classList.remove("ready");
+      }
+    }
+
+    function claimBingo() {
+      if (!hasWinningLine()) {
+        document.getElementById("drawStatus").textContent = "ቢንጎ ለማለት አንድ ሙሉ መስመር (row, column ወይም diagonal) ማሳመር አለብዎት።";
+        return;
+      }
+      clearInterval(drawTimer);
+      showWinnersModal(true);
+    }
+
+    function start75BallsDraw() {
+      if (isDrawingPhase) return;
+      isDrawingPhase = true;
+      calledSequence = [];
+
+      document.getElementById("pickerPanel").style.display = "none";
+      document.getElementById("drawPanel").classList.add("active");
+      document.getElementById("recentBalls").innerHTML = "";
+      document.getElementById("drawProgress").textContent = "0 / 75";
+      document.getElementById("callNumber").textContent = "--";
+
+      build5x5Board();
+
+      var all75 = [];
+      for (var n = 1; n <= 75; n++) all75.push(n);
+      for (var i = all75.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = all75[i];
+        all75[i] = all75[j];
+        all75[j] = tmp;
+      }
+
+      var idx = 0;
+      clearInterval(drawTimer);
+
+      drawTimer = setInterval(function () {
+        if (idx >= 75) {
+          clearInterval(drawTimer);
+          document.getElementById("drawStatus").textContent = "75 ኳሶች ወጥተዋል! የአሸናፊዎች ውጤት እየታየ ነው...";
+          setTimeout(function () {
+            showWinnersModal(false);
+          }, 1200);
+          return;
+        }
+
+        var ball = all75[idx++];
+        calledSequence.push(ball);
+
+        var letter = ball <= 15 ? "B" : ball <= 30 ? "I" : ball <= 45 ? "N" : ball <= 60 ? "G" : "O";
+        document.getElementById("callLetter").textContent = letter;
+        document.getElementById("callNumber").textContent = String(ball);
+        document.getElementById("drawProgress").textContent = idx + " / 75";
+        document.getElementById("drawStatus").textContent = "የወጣ ኳስ: " + letter + "-" + ball + " (" + idx + " ከ 75)";
+
+        var recentEl = document.getElementById("recentBalls");
+        var chip = document.createElement("span");
+        chip.className = "mini-called";
+        chip.textContent = letter + "-" + ball;
+        recentEl.insertBefore(chip, recentEl.firstChild);
+      }, 280);
+    }
+
+    function showWinnersModal(userWon) {
+      var names = ["yaya", "Saron Melody", "Sami", "Dawit K."];
+      var listEl = document.getElementById("winnersList");
+      var html = "";
+      var totalCount = userWon ? 4 : 3;
+
+      document.getElementById("winnersCountText").textContent = String(totalCount);
+      document.getElementById("prizePerWinnerText").textContent = Math.floor(1600 / totalCount) + " ETB";
+
+      if (userWon) {
+        html +=
+          '<div class="winner-item">' +
+          '<div class="w-avatar">Y</div>' +
+          '<div class="w-info"><div class="w-name">You (Player)</div><div class="w-ticket">Ticket #BINGO</div></div>' +
+          '<div class="w-dot"></div>' +
+          "</div>";
+      }
+
+      for (var i = 0; i < 3; i++) {
+        var nm = names[i];
+        var tkt = 100 + ((i + 1) * 137);
+        html +=
+          '<div class="winner-item">' +
+          '<div class="w-avatar">' + nm.charAt(0).toUpperCase() + "</div>" +
+          '<div class="w-info"><div class="w-name">' + nm + '</div><div class="w-ticket">Ticket #' + tkt + "</div></div>" +
+          '<div class="w-dot"></div>' +
+          "</div>";
+      }
+
+      listEl.innerHTML = html;
+      document.getElementById("winnersOverlay").classList.add("active");
+    }
+
+    function startNextCountdown() {
+      document.getElementById("winnersOverlay").classList.remove("active");
+      document.getElementById("drawPanel").classList.remove("active");
+      document.getElementById("pickerPanel").style.display = "flex";
+      isDrawingPhase = false;
+      selectedCards = [];
+      countdownSec = 60;
+      document.getElementById("countdownClock").textContent = formatClock(countdownSec);
+      syncWallets();
+      render600Grid();
+      beginCountdownLoop();
+    }
+
+    function switchDock(btnEl, label) {
+      var tabs = document.querySelectorAll(".dock-tab");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("pickerStatus").textContent = label + " ታብ ተመርጧል።";
+    }
+
+    function beginCountdownLoop() {
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(function () {
+        if (isDrawingPhase) return;
+        if (countdownSec > 0) {
+          countdownSec -= 1;
+          document.getElementById("countdownClock").textContent = formatClock(countdownSec);
+        } else {
+          clearInterval(countdownTimer);
+          start75BallsDraw();
+        }
+        }, 1000);
+    }
+
+    initTakenPool();
+    render600Grid();
+    syncWallets();
+    document.getElementById("countdownClock").textContent = formatClock(countdownSec);
+    beginCountdownLoop();
+  </script>
+</body>
+</html>

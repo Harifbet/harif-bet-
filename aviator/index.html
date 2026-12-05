@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="noticeToast" class="notice-toast">Insufficient balance (0.00 ETB)</div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="logo-text">Aviator</span>
+        <span class="mode-badge">REAL ETB</span>
+      </div>
+      <div class="topbar-right">
+        <div class="balance-box">
+          <span class="balance-label">ETB BALANCE</span>
+          <span id="balanceDisplay" class="balance-value">0.00 ETB</span>
+        </div>
+        <button type="button" id="soundToggle" class="icon-btn" onclick="toggleSound()">🔊</button>
+      </div>
+    </header>
+
+    <div id="historyStrip" class="history-strip"></div>
+
+    <section class="stage-wrapper">
+      <canvas id="flightCanvas" width="440" height="235"></canvas>
+      <div class="hud-center">
+        <div id="flewAwayLabel" class="flew-away-label">FLEW AWAY!</div>
+        <div id="multiplierDisplay" class="multiplier-display">1.00x</div>
+        <div id="countdownBox" class="countdown-box">
+          <div id="countdownText" class="countdown-text">START IN 10s</div>
+          <div class="countdown-bar-bg">
+            <div id="countdownFill" class="countdown-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bets-stack">
+      <!-- Slot 0 -->
+      <div class="bet-card">
+        <div class="top-tabs-row">
+          <div class="segmented-switch">
+            <button type="button" id="tabBet0" class="seg-btn active" onclick="setMode(0, false)">Bet</button>
+            <button type="button" id="tabAuto0" class="seg-btn" onclick="setMode(0, true)">Auto</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="left-col">
+            <div class="stepper-box">
+              <button type="button" class="step-btn" onclick="changeAmount(0, -5)">−</button>
+              <input type="number" id="betInput0" class="amount-input" value="55" min="1" oninput="updateSlotUI(0)" />
+              <button type="button" class="step-btn" onclick="changeAmount(0, 5)">+</button>
+            </div>
+
+            <div class="presets-grid">
+              <button type="button" class="preset-chip" onclick="setAmount(0, 1)">1</button>
+              <button type="button" class="preset-chip" onclick="setAmount(0, 5)">5</button>
+              <button type="button" class="preset-chip" onclick="setAmount(0, 10)">10</button>
+              <button type="button" class="preset-chip" onclick="setAmount(0, 25)">25</button>
+            </div>
+          </div>
+
+          <button type="button" id="actionBtn0" class="main-action-btn" onclick="placeBet(0)">
+            <span class="btn-title">BET</span>
+            <span class="btn-sub">55.00 ETB</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slot 1 -->
+      <div class="bet-card">
+        <div class="top-tabs-row">
+          <div class="segmented-switch">
+            <button type="button" id="tabBet1" class="seg-btn active" onclick="setMode(1, false)">Bet</button>
+            <button type="button" id="tabAuto1" class="seg-btn" onclick="setMode(1, true)">Auto</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="left-col">
+            <div class="stepper-box">
+              <button type="button" class="step-btn" onclick="changeAmount(1, -5)">−</button>
+              <input type="number" id="betInput1" class="amount-input" value="50" min="1" oninput="updateSlotUI(1)" />
+              <button type="button" class="step-btn" onclick="changeAmount(1, 5)">+</button>
+            </div>
+
+            <div class="presets-grid">
+              <button type="button" class="preset-chip" onclick="setAmount(1, 1)">1</button>
+              <button type="button" class="preset-chip" onclick="setAmount(1, 5)">5</button>
+              <button type="button" class="preset-chip" onclick="setAmount(1, 10)">10</button>
+              <button type="button" class="preset-chip" onclick="setAmount(1, 25)">25</button>
+            </div>
+          </div>
+
+          <button type="button" id="actionBtn1" class="main-action-btn" onclick="placeBet(1)">
+            <span class="btn-title">BET</span>
+            <span class="btn-sub">50.00 ETB</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

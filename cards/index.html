@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastCard — ፋስት ካርድ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0b0e14;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 14px;
+    }
+
+    .cards-app {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, #171524 0%, #0f111a 100%);
+      border: 1px solid #2b2942;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fb923c;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .balance-box {
+      background: #0b0d14;
+      border: 1px solid #2b2942;
+      border-radius: 10px;
+      padding: 7px 12px;
+      text-align: right;
+    }
+
+    .balance-box span {
+      display: block;
+      font-size: 0.66rem;
+      color: #94a3b8;
+    }
+
+    .balance-box strong {
+      font-size: 0.92rem;
+      color: #4ade80;
+    }
+
+    .table-arena {
+      background: radial-gradient(circle at top, #251d38 0%, #131522 70%);
+      border: 1px solid #322e4d;
+      border-radius: 14px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rule-badge {
+      font-size: 0.78rem;
+      color: #fed7aa;
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 600;
+    }
+
+    .cards-matchup {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+
+    .playing-card {
+      width: 82px;
+      height: 112px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .playing-card.back {
+      background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+      border-color: #fdba74;
+      color: #ffffff;
+    }
+
+    .playing-card.red {
+      color: #dc2626;
+    }
+
+    .playing-card.win-glow {
+      border-color: #4ade80;
+      transform: translateY(-4px);
+    }
+
+    .card-rank {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .card-suit {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .vs-text {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #fb923c;
+    }
+
+    .result-banner {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f8fafc;
+      text-align: center;
+      min-height: 22px;
+    }
+
+    .controls-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bet-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bet-row label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      min-width: 66px;
+    }
+
+    .bet-row input {
+      flex: 1;
+      background: #0b0d14;
+      border: 1px solid #2b2942;
+      border-radius: 8px;
+      color: #ffffff;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .chips-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: #1b1d2e;
+      border: 1px solid #2e324d;
+      border-radius: 8px;
+      color: #e2e8f0;
+      padding: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: #fb923c;
+    }
+
+    .reveal-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+    }
+
+    .reveal-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .reveal-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="cards-app">
+    <header class="top-header">
+      <div>
+        <div class="brand-title">FAST CARD</div>
+        <div class="brand-sub">High Card Duel · 2x Payout</div>
+      </div>
+      <div class="balance-box">
+        <span>BALANCE</span>
+        <strong id="cardsBalance">0.00 ETB</strong>
+      </div>
+    </header>
+
+    <section class="table-arena">
+      <div class="rule-badge">ከDealer ከፍ ያለ ካርድ አውጥተው 2x ያሸንፉ!</div>
+
+      <div class="cards-matchup">
+        <div class="side-box">
+          <span class="side-label">DEALER</span>
+          <div class="playing-card back" id="dealerCard">
+            <span class="card-rank">?</span>
+          </div>
+        </div>
+
+        <div class="vs-text">VS</div>
+
+        <div class="side-box">
+          <span class="side-label">YOU</span>
+          <div class="playing-card back" id="playerCard">
+            <span class="card-rank">?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-banner" id="resultText">Bet ያስገቡ እና REVEAL CARDS ይጫኑ።</div>
+    </section>
+
+    <section class="controls-box">
+      <div class="bet-row">
+        <label for="betAmount">Bet (ETB):</label>
+        <input type="number" id="betAmount" value="20" min="5" step="5" />
+      </div>
+
+      <div class="chips-row">
+        <button type="button" class="chip-btn" onclick="setCardsBet(10)">10</button>
+        <button type="button" class="chip-btn" onclick="setCardsBet(20)">20</button>
+        <button type="button" class="chip-btn" onclick="setCardsBet(50)">50</button>
+        <button type="button" class="chip-btn" onclick="setCardsBet(100)">100</button>
+      </div>
+
+      <button type="button" class="reveal-btn" id="revealBtn" onclick="playFastCard()">REVEAL CARDS</button>
+    </section>
+  </div>
+
+  <script>
+    var cardsBalance = 0.0;
+    var cardsBusy = false;
+
+    var ranks = [
+      { label: "2", val: 2 },
+      { label: "3", val: 3 },
+      { label: "4", val: 4 },
+      { label: "5", val: 5 },
+      { label: "6", val: 6 },
+      { label: "7", val: 7 },
+      { label: "8", val: 8 },
+      { label: "9", val: 9 },
+      { label: "10", val: 10 },
+      { label: "J", val: 11 },
+      { label: "Q", val: 12 },
+      { label: "K", val: 13 },
+      { label: "A", val: 14 }
+    ];
+
+    var suits = [
+      { sym: "♠", red: false },
+      { sym: "♣", red: false },
+      { sym: "♥", red: true },
+      { sym: "♦", red: true }
+    ];
+
+    function syncCardsUI() {
+      var balEl = document.getElementById("cardsBalance");
+      var revBtn = document.getElementById("revealBtn");
+      if (balEl) balEl.textContent = cardsBalance.toFixed(2) + " ETB";
+      if (revBtn) revBtn.disabled = cardsBusy;
+    }
+
+    function setCardsBet(amount) {
+      if (cardsBusy) return;
+      var inp = document.getElementById("betAmount");
+      if (inp) inp.value = String(amount);
+    }
+
+    function drawCard() {
+      var r = ranks[Math.floor(Math.random() * ranks.length)];
+      var s = suits[Math.floor(Math.random() * suits.length)];
+      return { label: r.label, val: r.val, suit: s.sym, red: s.red };
+    }
+    function setCardBack(el) {
+      el.className = "playing-card back";
+      el.innerHTML = '<span class="card-rank">?</span>';
+    }
+
+    function setCardFace(el, card, won) {
+      el.className = "playing-card" + (card.red ? " red" : "") + (won ? " win-glow" : "");
+      el.innerHTML =
+        '<span class="card-rank">' +
+        card.label +
+        '</span><span class="card-suit">' +
+        card.suit +
+        "</span>";
+    }
+
+    function playFastCard() {
+      if (cardsBusy) return;
+
+      var betInput = document.getElementById("betAmount");
+      var resultEl = document.getElementById("resultText");
+      var dealerEl = document.getElementById("dealerCard");
+      var playerEl = document.getElementById("playerCard");
+
+      var bet = parseFloat(betInput ? betInput.value : "20") || 0;
+      if (bet < 5) {
+        resultEl.textContent = "ዝቅተኛው Bet 5 ETB ነው።";
+        return;
+      }
+      if (bet > cardsBalance) {
+        resultEl.textContent = "በቂ Balance የለም (" + cardsBalance.toFixed(2) + " ETB)።";
+        return;
+      }
+
+      cardsBusy = true;
+      cardsBalance -= bet;
+      syncCardsUI();
+
+      setCardBack(dealerEl);
+      setCardBack(playerEl);
+      resultEl.textContent = "ካርዶች እየተገለጡ ነው...";
+
+      var dCard = drawCard();
+      var pCard = drawCard();
+
+      setTimeout(function () {
+        setCardFace(dealerEl, dCard, false);
+      }, 300);
+
+      setTimeout(function () {
+        var playerWins = pCard.val > dCard.val;
+        var isTie = pCard.val === dCard.val;
+
+        setCardFace(playerEl, pCard, playerWins);
+
+        if (playerWins) {
+          var winAmt = bet * 2;
+          cardsBalance += winAmt;
+          resultEl.textContent = "አሸንፈዋል! +" + winAmt.toFixed(2) + " ETB";
+        } else if (isTie) {
+          cardsBalance += bet;
+          resultEl.textContent = "እኩል (Tie) — Bet ተመልሷል።";
+        } else {
+          resultEl.textContent = "Dealer አሸነፈ። እንደገና ይሞክሩ!";
+        }
+
+        cardsBusy = false;
+        syncCardsUI();
+      }, 750);
+    }
+
+    syncCardsUI();
+  </script>
+</body>
+</html>
